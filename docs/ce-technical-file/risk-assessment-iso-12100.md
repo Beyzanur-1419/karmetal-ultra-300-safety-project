@@ -1,163 +1,268 @@
+\# Risk Değerlendirmesi: EN ISO 12100 (Akademik Taslak)
 
-# Risk Değerlendirmesi: EN ISO 12100 Yaklaşımı (Akademik Taslak)
 
-> **Akademik çalışma uyarısı:** Bu belge, otomatik şerit testere makinesi örneği üzerinden hazırlanmış bağımsız bir risk değerlendirmesi taslağıdır. Herhangi bir üretici tarafından hazırlanmış veya onaylanmış resmî risk değerlendirmesi değildir. Gerçek makine üzerinde inceleme, test ve doğrulama yapılmamıştır. Bu nedenle belirtilen tehlikeler ve önlemler teknik varsayım ve öneri niteliğindedir.
 
-| Bilgi | Açıklama |
+> ⚠️ \*\*AKADEMİK SİMÜLASYON / TASLAK.\*\* Bu belge resmi bir onaylanmış kuruluş değerlendirmesi veya üretici risk dosyası yerine geçmez. Doğrulama kanıtları "planlandı" ise henüz \*\*yapılmamıştır\*\*.
+
+
+
+| | |
+
 |---|---|
-| İncelenen sistem | Otomatik şerit testere makinesi örneği |
-| Hazırlayan | Beyza Nur Ozanalp |
-| Referans yaklaşım | EN ISO 12100:2010 - Makine emniyeti, tasarım için genel prensipler ve risk değerlendirmesi |
-| Belge sürümü | Akademik taslak |
 
-## 1. Makine Sınırlarının Belirlenmesi
+| Makine | Karmetal ULTRA 300x300 otomatik şerit testere |
 
-EN ISO 12100 yaklaşımında risk değerlendirmesinin ilk aşaması, makinenin sınırlarının belirlenmesidir. Gerçek makineye ait teknik dokümanlar ve saha bilgileri bulunmadığından aşağıdaki kapsam genel bir otomatik şerit testere senaryosu üzerinden hazırlanmıştır.
+| Hazırlayan | Beyza Nur Ozanalp, Gündüz 4B |
 
-| Sınır | Değerlendirme |
-|---|---|
-| Kullanım amacı | Metal malzemelerin şerit testere yardımıyla kesilmesi |
-| Kullanıcılar | Eğitimli operatörler ve bakım personeli |
-| Kullanım aşamaları | Taşıma, kurulum, normal çalışma, ayar, temizlik, bakım ve arıza giderme |
-| Çalışma alanı | Kesim bölgesi, malzeme besleme alanı, kontrol bölümü ve elektrik donanımının bulunduğu alan |
-| Enerji kaynakları | Elektrik enerjisi ve makinede bulunması durumunda hidrolik veya pnömatik enerji |
-| Kontrol sistemi | Gerçek donanım ve yazılım mimarisi bilinmediğinden ayrıca incelenmelidir |
+| Referans | EN ISO 12100:2010 (genel prensipler), EN 13898 (soğuk metal testere makineleri) |
 
-**Sınırlama:** Makinenin kapasitesi, motor gücü, kontrol paneli, tahrik sistemi ve diğer donanım özellikleri doğrulanmış teknik dokümanlarla desteklenmediği için bu belgede kesin değer olarak kullanılmamıştır.
+| Sürüm | v0.1 taslak |
 
-## 2. Risk Değerlendirme Yaklaşımı
 
-Risk değerlendirmesinde EN ISO 12100 standardının genel yaklaşımı esas alınmıştır.
 
-Bir tehlikenin değerlendirilmesinde aşağıdaki unsurlar dikkate alınmalıdır:
+\## 1. Makine Sınırları (ISO 12100 § 5.3)
 
-- Oluşabilecek zararın şiddeti.
-- Tehlikeye maruz kalma sıklığı ve süresi.
-- Tehlikeli olayın meydana gelme olasılığı.
-- Tehlikeden kaçınma veya zararı sınırlama imkânı.
 
-Bu çalışmada makineye özgü saha verileri bulunmadığından sayısal risk puanları verilmemiştir. Risk seviyelerinin belirlenmesi, gerçek makinenin incelenmesi ve ilgili teknik bilgilerin elde edilmesi sonrasında yapılmalıdır.
 
-## 3. Risk Azaltma Hiyerarşisi
+| Sınır | Tanım (varsayım dahil) |
 
-Risk azaltma önlemleri aşağıdaki öncelik sırasına göre değerlendirilmelidir:
+|-------|------------------------|
 
-1. **Tasarım yoluyla riskin ortadan kaldırılması veya azaltılması:** Tehlikenin kaynağında giderilmesi, hareketli parçaların güvenli tasarlanması ve tehlikeli bölgelere erişimin azaltılması.
-2. **Koruyucu önlemlerin uygulanması:** Sabit veya hareketli koruyucular, kilitleme sistemleri ve gerekli güvenlik fonksiyonlarının değerlendirilmesi.
-3. **Kullanım bilgileri ve uyarılar:** Kullanım talimatları, güvenlik işaretleri, operatör eğitimi ve kişisel koruyucu donanım bilgileri.
+| Kullanım sınırı | Metal profil/boru/dolu malzemenin otomatik kesimi; kapasite 300×300 mm. Yanıcı/patlayıcı ortam, ahşap ve kompozit kesimi \*\*kapsam dışı\*\* |
 
-Uyarılar ve kişisel koruyucu donanımlar, tasarım ve koruyucu önlemlerin yerine geçmemelidir.
+| Kullanıcılar | Eğitimli operatör, bakım teknisyeni; ziyaretçiler kesim alanına yaklaşmamalı |
 
-## 4. Tehlike ve Risk İncelemesi
+| Zaman sınırı | Bıçak ve rulman ömrü, periyodik bakım aralıkları DOLDURULACAK |
 
-Aşağıdaki tablolar, otomatik şerit testere makinelerinde karşılaşılabilecek genel tehlike senaryolarını ve değerlendirilmesi önerilen önlemleri içermektedir. Bunların incelenen makinede kesin olarak bulunduğu veya uygulandığı anlamına gelmediği unutulmamalıdır.
+| Uzay sınırı | Kesim bölgesi, mengene alanı, tezgâh/besleme tablası, elektrik panosu, 15,6" kontrol paneli |
 
-### 4.1 Kesim Bölgesi
+| Enerji kaynakları | 21 kW ana motor (3\~ şebeke), servo sürücüler, kontrol gerilimi (24 V DC; varsayım), \*\*varsayım:\*\* soğutma sıvısı pompası, hidrolik/pnömatik yok |
 
-| ID | Olası tehlike | Olası sonuç | Önerilen önlemler |
-|---|---|---|---|
-| KB-01 | Hareketli şerit bıçağa temas | Kesilme veya uzuv kaybı | Tehlikeli bölgeye erişimi önleyen koruyucuların ve gerekli kilitleme sistemlerinin değerlendirilmesi |
-| KB-02 | Bıçağın kopması veya parçanın fırlaması | Çarpma ve yaralanma | Uygun bıçak seçimi, bakım kontrolleri ve koruyucu muhafaza dayanımının incelenmesi |
-| KB-03 | İş parçasının kesim sırasında kayması veya dönmesi | Sıkışma, çarpma ve kesilme | İş parçasını güvenli biçimde sabitleyen sistemlerin ve sıkma kontrolünün değerlendirilmesi |
-| KB-04 | Sıcak talaş veya soğutma sıvısı sıçraması | Yanık, cilt tahrişi ve kayma | Talaş yönlendirme, sıçrama koruması ve çalışma alanının düzenlenmesi |
-| KB-05 | Kesim sırasında oluşan gürültü | İşitme kaybı | Gürültü seviyesinin ölçülmesi, uygun mühendislik önlemleri ve gerekli koruyucu donanım |
-| KB-06 | Hareketli testere kafasının düşmesi | Ezilme ve ağır yaralanma | Makinenin mekanik yapısına uygun dengeleme, frenleme ve bakım sırasında mekanik sabitleme önlemlerinin incelenmesi |
+| Ağ | Endüstriyel PC ağ arayüzü (Ethernet/USB; Wi-Fi varsa ayrıca değerlendirilecek) |
 
-### 4.2 Mengene ve Hareketli Mekanizmalar
 
-| ID | Olası tehlike | Olası sonuç | Önerilen önlemler |
-|---|---|---|---|
-| SM-01 | Mengene çenelerinin kapanması | El veya parmak ezilmesi | Sıkıştırma bölgesine erişimin sınırlandırılması ve uygun koruyucu önlemlerin değerlendirilmesi |
-| SM-02 | Hareketli mekanizmaların beklenmedik şekilde çalışması | Ezilme veya çarpma | Beklenmedik çalışmayı önleyen kontrol ve güvenlik fonksiyonlarının incelenmesi |
-| SM-03 | Hareketli mekanizmaların uyumsuz çalışması | İş parçasının kayması veya fırlaması | Çalışma sırasının ve kontrol mantığının güvenli şekilde tasarlanması |
-| SM-04 | İş parçasının yeterince desteklenmemesi | Parçanın düşmesi ve yaralanma | Uygun destek ve malzeme taşıma düzeneklerinin değerlendirilmesi |
 
-### 4.3 Elektriksel Tehlikeler
+\## 2. Risk Skorlama Yöntemi (akademik)
 
-| ID | Olası tehlike | Olası sonuç | Önerilen önlemler |
-|---|---|---|---|
-| EL-01 | Elektriksel iletkenlerle doğrudan veya dolaylı temas | Elektrik çarpması ve yanık | Uygun yalıtım, koruyucu topraklama ve elektriksel koruma önlemlerinin incelenmesi |
-| EL-02 | Kısa devre veya aşırı akım | Yangın ve donanım hasarı | Uygun kablo kesiti, sigorta ve aşırı akım koruma elemanlarının değerlendirilmesi |
-| EL-03 | Enerji kesintisi sonrasında beklenmedik yeniden çalışma | Kesilme, ezilme veya çarpma | Beklenmedik çalışmayı önleyen yeniden başlatma kontrolünün değerlendirilmesi |
-| EL-04 | Elektriksel donanımda depolanmış enerji | Elektrik çarpması | Enerji boşaltma yöntemlerinin ve bakım öncesi güvenli kontrol adımlarının belirlenmesi |
-| EL-05 | Acil durdurma fonksiyonunun yetersizliği | Tehlikeli hareketin zamanında durdurulamaması | Acil durdurma sisteminin tasarımı, konumu ve işlevinin ilgili standartlara göre doğrulanması |
-| EL-06 | Elektromanyetik etkileşimler | Kontrol sisteminde hatalı çalışma | Elektromanyetik uyumluluk gerekliliklerinin değerlendirilmesi ve gerekli testlerin yapılması |
 
-### 4.4 Kontrol Sistemi ve Siber Güvenlik
 
-| ID | Olası tehlike | Olası sonuç | Önerilen önlemler |
-|---|---|---|---|
-| SG-01 | Kontrol ekranında yanlış veya belirsiz komut | Operatör hatası ve beklenmedik hareket | Kullanıcı arayüzünün anlaşılır tasarlanması ve kritik işlemlerde uygun onay adımlarının değerlendirilmesi |
-| SG-02 | Kontrol bilgisayarının donması veya yeniden başlaması | Üretim kesintisi veya kontrol kaybı | Arıza durumunda sistemin güvenli davranışının tanımlanması |
-| SG-03 | Ağ üzerinden yetkisiz erişim | Kontrol sisteminin veya üretim sürecinin olumsuz etkilenmesi | Ağ segmentasyonu, erişim kontrolü ve güvenli uzaktan erişim yöntemlerinin değerlendirilmesi |
-| SG-04 | Harici ortam veya yazılım güncellemesi yoluyla zararlı kod bulaşması | Sistem bütünlüğünün bozulması | Güncelleme kaynaklarının kontrol edilmesi, yetkilendirme ve güvenli yazılım yönetimi |
-| SG-05 | Yetkisiz kontrol parametresi değişikliği | Güvenli çalışma koşullarının bozulması | Rol tabanlı erişim, yetki sınırlandırması ve değişiklik kayıtlarının tutulması |
+\*\*Risk = Ş × O\*\* (basitleştirilmiş)
 
-**Önemli:** Bu bölümdeki senaryolar olası siber güvenlik riskleridir. Makinede Ethernet, USB, Wi-Fi veya uzaktan erişim özelliği bulunduğu doğrulanmış değildir. Gerçek bağlantı arayüzleri ve kontrol mimarisi incelenmeden bu özellikler makineye ait kesin bilgiler olarak değerlendirilmemelidir.
 
-### 4.5 Bakım, Ayar ve Temizlik
 
-| ID | Olası tehlike | Olası sonuç | Önerilen önlemler |
-|---|---|---|---|
-| BK-01 | Bıçak değişimi sırasında kesici yüzeyle temas | Kesilme | Enerji izolasyonu, güvenli bakım prosedürü ve uygun koruyucu donanım |
-| BK-02 | Bakım sırasında beklenmedik enerjilenme | Ezilme, kesilme veya çarpılma | Kilitleme/Etiketleme (LOTO) prosedürünün uygulanabilirliğinin değerlendirilmesi |
-| BK-03 | Depolanmış mekanik veya elektriksel enerji | Ezilme veya elektrik çarpması | Bakım öncesinde enerji kaynaklarının belirlenmesi ve güvenli şekilde boşaltılması |
-| BK-04 | Koruyucular açıkken ayar veya test yapılması | Hareketli parçalara temas | Güvenli ayar modu ve gerekli güvenlik fonksiyonlarının değerlendirilmesi |
-| BK-05 | Talaş, sıvı veya düzensiz çalışma alanı | Kayma ve düşme | Düzenli temizlik, uygun talaş tahliyesi ve çalışma alanının kontrolü |
+| Ş (Şiddet) | O (Olasılık: maruziyet sıklığı + olay olasılığı + kaçınılabilirlik) |
 
-## 5. Risk Değerlendirmesinin Genel Özeti
+|------------|---------------------------------------------------------------------|
 
-| İnceleme alanı | Ele alınan tehlikeler | Değerlendirme durumu |
-|---|---|---|
-| Kesim bölgesi | Bıçak teması, parça fırlaması, sıcak talaş ve gürültü | Akademik senaryo |
-| Mengene ve hareketli mekanizmalar | Sıkışma, ezilme ve beklenmedik hareket | Akademik senaryo |
-| Elektriksel sistem | Elektrik çarpması, kısa devre ve beklenmedik yeniden çalışma | Akademik senaryo |
-| Kontrol sistemi ve siber güvenlik | Yetkisiz erişim, yazılım ve kontrol hataları | Akademik senaryo |
-| Bakım ve temizlik | Enerji izolasyonu, kesilme ve kayma | Akademik senaryo |
+| 1 Hafif, iyileşen | 1 Çok düşük |
 
-Bu tabloda herhangi bir riskin kabul edilebilir olduğu veya önerilen önlemlerin yeterli olduğu sonucuna varılmamıştır. Böyle bir değerlendirme için makineye özgü risk analizi ve doğrulama gerekir.
+| 2 Ciddi, iyileşen | 2 Düşük |
 
-## 6. Kalan Risk ve Kullanım Bilgileri
+| 3 Kalıcı hasar | 3 Orta |
 
-Risk azaltma önlemleri uygulandıktan sonra kalan riskler yeniden değerlendirilmelidir.
+| 4 Ölüm / ağır sakatlık | 4 Yüksek |
 
-Bu çalışma kapsamında gerçek makine üzerinde doğrulama yapılmadığından kalan risk seviyeleri belirlenmemiştir. Uygulanacak önlemlerin yeterliliği ve güvenlik fonksiyonlarının performansı teknik inceleme ve testlerle doğrulanmalıdır.
 
-Kullanım ve bakım dokümantasyonunda aşağıdaki konuların açıklanması önerilir:
 
-- Makinenin güvenli kullanım koşulları.
-- Tehlikeli bölgelere erişim kuralları.
-- Acil durdurma sisteminin kullanımı.
-- Bıçak değişimi ve bakım prosedürleri.
-- Enerji izolasyonu ve yeniden çalıştırma adımları.
-- Gerekli kişisel koruyucu donanımlar.
-- Arıza ve olağan dışı durumlarda izlenecek adımlar.
+| Skor | Seviye | Gereklilik |
 
-## 7. Doğrulama İçin Önerilen Çalışmalar
+|------|--------|------------|
 
-Gerçek makine üzerinde değerlendirme yapılması durumunda aşağıdaki çalışmaların gerçekleştirilmesi önerilir:
+| 1–3 | Düşük | Kabul edilebilir |
 
-1. Makinenin teknik dokümanlarının ve elektrik devre şemalarının incelenmesi.
-2. Tehlikeli bölgelerin ve koruyucu donanımların yerinde kontrol edilmesi.
-3. Acil durdurma ve koruyucu kilitleme fonksiyonlarının test edilmesi.
-4. Gerekli güvenlik fonksiyonları için performans seviyesi değerlendirmesinin yapılması.
-5. Elektriksel güvenlik kontrollerinin gerçekleştirilmesi.
-6. Gürültü ve elektromanyetik uyumluluk ölçümlerinin yapılması.
-7. Bakım ve enerji izolasyonu prosedürlerinin incelenmesi.
-8. Ağ bağlantıları, kullanıcı yetkileri ve yazılım güncelleme yöntemlerinin değerlendirilmesi.
+| 4–6 | Orta | Azaltma önerilir |
 
-**Bu çalışmalar bu akademik proje kapsamında gerçekleştirilmemiştir.** Liste, ileride yapılabilecek doğrulama çalışmalarına yönelik öneridir.
+| 8–9 | Yüksek | Azaltma zorunlu |
 
-## 8. Sonuç
+| 12–16 | Çok yüksek | Önlem alınmadan kullanılamaz |
 
-Bu risk değerlendirmesi taslağında otomatik şerit testere makinelerinde karşılaşılabilecek mekanik, elektriksel, operasyonel ve siber güvenlik kaynaklı tehlikeler ele alınmıştır.
 
-EN ISO 12100 yaklaşımı doğrultusunda tehlikelerin belirlenmesi ve risklerin azaltılmasına yönelik önlemler incelenmiştir.
 
-Çalışma, gerçek makine üzerinde test ve doğrulama yapılmadan hazırlanmış akademik bir değerlendirmedir. Bu nedenle resmî uygunluk değerlendirmesi, CE belgesi veya üretici risk dosyası yerine geçmez.
+\*(Not: 7, 10, 11, 13, 14, 15 skorları iki sayının çarpımı olarak oluşamaz.)\*
 
----
 
-**Hazırlayan:** Beyza Nur Ozanalp
 
-**Belge niteliği:** Akademik çalışma taslağı
+\## 3. Koruma Hiyerarşisi (ISO 12100 § 6)
+
+
+
+\- \*\*Adım 1: Tasarımla doğal güvenlik\*\* (tehlikeyi kaynağında ortadan kaldırma/azaltma)
+
+\- \*\*Adım 2: Koruyucu ve tamamlayıcı koruma önlemleri\*\* (siperlik, kilitleme, emniyet fonksiyonları, acil durdurma)
+
+\- \*\*Adım 3: Kullanım bilgisi\*\* (kullanım kılavuzu, işaretler, eğitim, KKD)
+
+\- KKD ve prosedürler hiyerarşide \*\*son\*\* sıradadır, ilk çözüm olamaz.
+
+
+
+\## 4. Ayrıntılı Risk Tabloları
+
+
+
+\*\*Kısaltmalar:\*\* İR = ilk risk, KR = kalan risk, PLr = gereken performans seviyesi (EN ISO 13849-1), STO = Safe Torque Off, SLS = Safely Limited Speed.
+
+
+
+\### 4.1 Kesim Bölgesi (şerit bıçak, testere kafası, talaş)
+
+
+
+| ID | Tehlike / Tehlikeli durum | Olay \& zarar | İR (Ş×O) | Adım 1: Tasarım | Adım 2: Koruma | Adım 3: Bilgi | KR | Doğrulama kanıtı (durum) |
+
+|----|---------------------------|--------------|----------|-----------------|----------------|----------------|----|---------------------------|
+
+| KB-01 | Hareketli şerit bıçağa temas | Kesik, uzuv kaybı | 4×3=12 | Bıçak çıplak bölümünü minimize eden bıçak kılavuz tasarımı | Sabit + kilitli hareketli siperlik (EN ISO 14120, EN ISO 14119), kilit açıldığında motor STO (PLr=d, varsayım), siperlik arkasına ulaşma mesafesi EN ISO 13857 | "Kesici bıçak, kilitli siperliği açmadan temas etmeyin" levhası, kılavuz | 3×1=3 | Siperlik açık/kapalı fonksiyon testi (\*\*planlandı\*\*); durma süresi ölçümü (\*\*planlandı\*\*) |
+
+| KB-02 | Bıçak kopması / parça fırlaması | Kesilme, çarpma | 4×2=8 | Bıçak gerginliği izleme ve doğru bıçak seçimi | Bıçak kopma/gevşeme sensörü, siperlik darbe dayanımı (EN ISO 14120 § 5.3) | Bıçak değişim ve gerdirme talimatı | 4×1=4 | Siperlik mukavemet hesabı veya test (\*\*planlandı\*\*) |
+
+| KB-03 | Kesim sırasında iş parçası kayması/dönmesi | Sıkışma, bıçak kırılması | 3×3=9 | Servo mengene ile kuvvet kontrollü sıkma | Sıkma doğrulama sensörü; sıkılmadan kesim başlamaz | Parça bağlama talimatı | 3×1=3 | Sıkma kuvveti/kilitleme fonksiyon testi (\*\*planlandı\*\*) |
+
+| KB-04 | Sıcak talaş, soğutma sıvısı spreyi | Yanık, cilt tahrişi, kayma | 2×3=6 | Talaş yönlendirme, sızdırmaz sıvı tankı | Siperlik + talaş tepsisi | Sıvı güvenlik bilgi formu (SDS), kaymaz zemin | 2×2=4 | Görsel muayene (\*\*planlandı\*\*) |
+
+| KB-05 | Gürültü (kesim) | İşitme kaybı | 3×3=9 | Bıçak/hız parametrelerinin optimizasyonu | Kapalı siperlik, titreşim sönümleme | Gürültü seviyesi beyanı (EN ISO 3744/11202), kulaklık | 3×2=6 | Gürültü ölçümü (\*\*yapılmadı\*\*) |
+
+| KB-06 | Testere kafasının kendi ağırlığıyla düşmesi (varsayım: gravite etkili eksen) | Ezilme | 4×2=8 | Eksende dengeleme veya servo fren | Servo fren, STO sonrası tutma, bakım blokajı | "Kafa kilitleme pimi" prosedürü | 4×1=4 | Fren tutma testi (\*\*planlandı\*\*) |
+
+
+
+\### 4.2 Servo Mengene / Servo Gövde
+
+
+
+| ID | Tehlike | Olay \& zarar | İR | Adım 1 | Adım 2 | Adım 3 | KR | Doğrulama kanıtı (durum) |
+
+|----|---------|--------------|----|--------|--------|--------|----|---------------------------|
+
+| SM-01 | Mengene çenesinin kapanması | Parmak/el ezilmesi | 3×3=9 | Çene kuvvet/hız sınırlaması (hız düşürülmüş kurulum modu) | Kapanma kuvvetinin sınırlandırılması (ISO 13854 ezilme aralıkları, ISO 13855 konumlandırma), iki elli kumanda veya SLS ayar modu (varsayım) | Ezilme uyarı etiketi | 3×1=3 | Ezilme kuvveti ölçümü (\*\*planlandı\*\*) |
+
+| SM-02 | Servo sürücü arıza veya yazılım hatasıyla beklenmedik hareket | Ezilme, çarpma | 4×2=8 | Servo hız/tork parametre sınırları | STO fonksiyonu (EN 61800-5-2), güvenlik rölesi/PLC, PLr=d (varsayım) | Servo arıza prosedürü | 4×1=4 | PL hesabı SISTEMA ile (\*\*planlandı\*\*); STO testi (\*\*planlandı\*\*) |
+
+| SM-03 | Mengene ile gövde hareketlerinin eşzamansız çalışması | Ezilme, parça fırlama | 3×2=6 | Kesim ancak "sıkma OK" ve "bıçak hazır" ise başlar | Güvenlik ilişkili kontrol mantığı | Çalışma sırası şeması | 3×1=3 | Çok kanallı mantık test senaryosu (\*\*planlandı\*\*) |
+
+| SM-04 | Parça düşmesi (sıkma kaybı / kesim sonu) | Ayak/bacak ezilmesi | 3×2=6 | Parça destek tablası/besleme masası | Kesim sonrası mengene açılmadan parça tutma | Kaldırma/taşıma talimatı | 3×1=3 | Görsel muayene ve kullanım testi (\*\*planlandı\*\*) |
+
+
+
+\### 4.3 21 kW Güç Hattı (EN 60204-1, LVD)
+
+
+
+| ID | Tehlike | Olay \& zarar | İR | Adım 1 | Adım 2 | Adım 3 | KR | Doğrulama kanıtı (durum) |
+
+|----|---------|--------------|----|--------|--------|--------|----|---------------------------|
+
+| GH-01 | Doğrudan/dolaylı temas, elektrik çarpması | Ölüm, yanık | 4×3=12 | Koruyucu iletken, IP korumalı pano, \*\*varsayım:\*\* TN/TT şebeke uyumu | Kapı kilitli ana şalter (EN 60204-1 § 5.3), pano IP54 (varsayım), RCD/koruma ölçümü | Elektrik tehlike levhaları, yalnızca yetkili personel | 4×1=4 | Süreklilik ve yalıtım testi EN 60204-1 § 18 (\*\*yapılmadı\*\*) |
+
+| GH-02 | Kısa devre / aşırı akım / yangın | Yangın, ark | 4×2=8 | Doğru kesit kablo, motor koruma | Sigorta/şalter koruması, termik röle/motor koruma | Pano şeması, işaretleme | 4×1=4 | Şema inceleme (\*\*planlandı\*\*) |
+
+| GH-03 | Motor yeniden/beklenmedik kalkış | Ezilme, kesme | 4×2=8 | Yeniden kalkış kilidi (otomatik reset yok) | Kontaktör + sürücü STO, EN ISO 14118 | LOTO etiketleri | 4×1=4 | Güç kesme/yeniden başlatma testi (\*\*planlandı\*\*) |
+
+| GH-04 | Kondansatör artık enerjisi (sürücüler) | Elektrik çarpması | 3×2=6 | Otomatik deşarj devresi | Kapak üstü uyarı, bekleme süresi | "Kapatmadan sonra X dk bekleyin" levhası (süre DOLDURULACAK) | 3×1=3 | Deşarj süresi ölçümü (\*\*planlandı\*\*) |
+
+| GH-05 | Acil durdurma fonksiyonu yetersizliği | Gecikmiş durdurma | 4×2=8 | E-stop yerleşimi: operatör bölgesi ve panel | EN ISO 13850, kategori 1 durdurma (varsayım), PLr=d | E-stop sembolü, test talimatı | 4×1=4 | E-stop fonksiyon + durma süresi ölçümü (\*\*planlandı\*\*) |
+
+| GH-06 | EMC bağlantılı yanlış davranış | Güvenlik fonksiyonu kaybı | 3×2=6 | EMC uyumlu kablolama ve filtre | EN 61000-6-2 / -6-4 uyumu | Kablolama ve topraklama kılavuzu | 3×1=3 | EMC testi (\*\*yapılmadı\*\*) |
+
+
+
+\### 4.4 15,6" Endüstriyel Panel / Ağ
+
+
+
+| ID | Tehlike | Olay \& zarar | İR | Adım 1 | Adım 2 | Adım 3 | KR | Doğrulama kanıtı (durum) |
+
+|----|---------|--------------|----|--------|--------|--------|----|---------------------------|
+
+| HP-01 | HMI ekranında yanlış/belirsiz komut veya gösterge | Operatör hatası, beklenmedik hareket | 3×3=9 | Ergonomik ve onaylı ekran akışı (EN ISO 9241 ilkeleri), tehlikeli komutlarda onay adımı | HMI \*\*güvenlik fonksiyonu yerine geçmez\*\*; güvenlik girişleri donanım üzerinden | Operatör eğitimi, ekran kılavuzu | 3×1=3 | Kullanılabilirlik muayenesi (\*\*planlandı\*\*) |
+
+| HP-02 | HMI/PC çökmesi (donma, yeniden başlama) | Kontrolsüz hareket | 3×2=6 | Güvenli durum (fail-safe) tasarımı: izleme (watchdog) | PC'den bağımsız güvenlik PLC/rölesi | Arıza durumunda davranış açıklaması | 3×1=3 | Watchdog/fail-safe testi (\*\*planlandı\*\*) |
+
+| HP-03 | Ağ üzerinden yetkisiz erişim, uzaktan komut | Hareketin başlatılması, güvenlik parametre değişimi | 4×2=8 | Varsayılan şifrelerin kaldırılması, gereksiz portların kapatılması | IEC 62443 zone/conduit, güvenlik ilişkili fonksiyonlar ağdan bağımsız; salt-okunur uzaktan izleme (bkz. siber not) | Ağ bağlantı talimatı | 4×1=4 | Port taraması ve yapılandırma incelemesi (\*\*planlandı\*\*) |
+
+| HP-04 | USB/yazılım güncellemesiyle zararlı kod / yetkisiz parametre | Güvenlik parametre bozulması | 4×2=8 | USB portlarının devre dışı bırakılması/kilitlenmesi, imzalı güncelleme (hedef) | Rol bazlı yetki (operatör/bakım/üretici) | Güncelleme prosedürü | 4×1=4 | Güncelleme akışı incelemesi (\*\*planlandı\*\*) |
+
+| HP-05 | Güvenlik parametrelerinin HMI'dan değiştirilmesi | Koruma devre dışı | 4×2=8 | Güvenlik parametreleri ayrı yetki + parola | Değişiklik günlüğü | Yetki matrisi | 4×1=4 | Yetki testi (\*\*planlandı\*\*) |
+
+
+
+\### 4.5 Bakım, Ayar ve LOTO
+
+
+
+| ID | Tehlike | Olay \& zarar | İR | Adım 1 | Adım 2 | Adım 3 | KR | Doğrulama kanıtı (durum) |
+
+|----|---------|--------------|----|--------|--------|--------|----|---------------------------|
+
+| BK-01 | Bıçak değişiminde temas | Kesik | 4×3=12 | Kolay erişimli bıçak değişim tasarımı, bıçak kapağı | Bıçak değişim modunda hareket kilitli (STO), kilitli siperlik | Bıçak değişimi talimatı, kesilmeye dayanıklı eldiven | 4×1=4 | Bakım modu fonksiyon testi (\*\*planlandı\*\*) |
+
+| BK-02 | Bakım sırasında beklenmedik enerjilenme | Ezilme, kesilme, çarpılma | 4×3=12 | Kilitlenebilir ana şalter, izole edilebilir enerji kaynakları | LOTO noktaları (elektrik, \*\*varsayım:\*\* soğutma pompası), gerilimsizlik doğrulama noktası | LOTO prosedürü, kilit/etiket seti | 4×1=4 | LOTO tatbikatı (\*\*planlandı\*\*) |
+
+| BK-03 | Kurtulmayan enerji: servo/gövde ağırlığı, mengene | Ezilme | 4×2=8 | Mekanik kilit pimi veya fren | Basamaklı enerji boşaltma | Enerji boşaltma adımları | 4×1=4 | Prosedür incelemesi (\*\*planlandı\*\*) |
+
+| BK-04 | Ayar/test için siperlik açık çalıştırma | Temas | 4×2=8 | Düşük hız ayar modu | Anahtarlı mod seçici, SLS, hold-to-run | Ayar modu uyarısı | 4×1=4 | Mod seçici testi (\*\*planlandı\*\*) |
+
+| BK-05 | Kayma, düşme, ergonomi (talaş/sıvı) | Yaralanma | 2×3=6 | Zemin tasarımı, talaş tahliye | Basamak/tutamak | Kullanım kılavuzu | 2×2=4 | Muayene (\*\*planlandı\*\*) |
+
+
+
+\## 5. Özet Risk Tablosu
+
+
+
+| Bölge | Tehlike sayısı | En yüksek ilk risk | En yüksek kalan risk | Durum |
+
+|-------|----------------|--------------------|-----------------------|-------|
+
+| Kesim bölgesi | 6 | 12 | 6 | Doğrulama bekliyor |
+
+| Servo mengene/gövde | 4 | 9 | 4 | Doğrulama bekliyor |
+
+| 21 kW güç hattı | 6 | 12 | 4 | Doğrulama bekliyor |
+
+| 15,6" panel/ağ | 5 | 9 | 4 | Doğrulama bekliyor |
+
+| Bakım / LOTO | 5 | 12 | 4 | Doğrulama bekliyor |
+
+
+
+\## 6. Kalan Risk ve Kullanım Bilgisi
+
+
+
+Tüm tehlikeler için \*\*kalan risk "kabul edilebilir" sayılabilmesi, doğrulama kanıtlarının gerçekten toplanmasına bağlıdır\*\*. Bu akademik çalışmada hiçbir test fiilen yapılmamıştır.
+
+
+
+\## 7. Doğrulama Planı Özeti (yapılmamış testler)
+
+
+
+1\. Güvenlik fonksiyonu PL hesabı (EN ISO 13849-1, SISTEMA).
+
+2\. Durma süresi ve mesafesi ölçümü.
+
+3\. Siperlik kilitleme ve acil durdurma fonksiyon testleri.
+
+4\. Elektrik testleri (EN 60204-1 § 18).
+
+5\. Gürültü ölçümü, EMC testi.
+
+6\. Siber güvenlik: yapılandırma ve açık port incelemesi.
+
+
+
+\## 8. Değişiklik ve Onay
+
+
+
+| Sürüm | Tarih | Açıklama | Hazırlayan |
+
+|-------|-------|----------|------------|
+
+| v0.1 | DOLDURULACAK | Akademik taslak | Beyza Nur Ozanalp |
+
+
+
+\*Onay/imza alanı kasıtlı olarak boştur. Resmî onay verilmemiştir.\*
+
