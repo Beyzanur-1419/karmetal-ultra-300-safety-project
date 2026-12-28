@@ -1,112 +1,249 @@
-# Siber Güvenlik Uyumluluk ve SBOM Notu (Akademik Taslak)
 
-> ⚠️ **AKADEMİK SİMÜLASYON / TASLAK.** Bu not resmî bir siber güvenlik değerlendirmesi, penetrasyon testi veya sertifikasyon değildir. Onaylanmış kuruluş / akredite kuruluş yerine geçmez. Bileşen listesi **varsayımsal örnektir**, gerçek makine envanteri değildir.
+# Siber Güvenlik ve SBOM İncelemesi (Akademik Taslak)
+
+> **Akademik çalışma uyarısı:** Bu belge, otomatik şerit testere makinelerinde değerlendirilebilecek siber güvenlik konularını ve SBOM yaklaşımını incelemek amacıyla hazırlanmıştır. Gerçek bir makine üzerinde siber güvenlik testi, ağ analizi, zafiyet taraması veya uygunluk değerlendirmesi yapılmamıştır. Herhangi bir üretici tarafından hazırlanmış ya da onaylanmış bir belge değildir.
 
 ## 1. Amaç ve Kapsam
 
-ULTRA 300x300 şerit testere makinesinin 15,6" endüstriyel PC'si ve ağ bağlantıları üzerinden oluşabilecek siber risklerin, makine emniyetiyle (risk değerlendirmesi HP-01…HP-05) bağlantısını kurmak. Güvenlik fonksiyonlarının (E-stop, siperlik kilidi, STO) ağdan ve PC'den **bağımsız** olması temel ilkedir.
+Bu çalışmanın amacı, endüstriyel makinelerde makine emniyeti ile siber güvenlik arasındaki ilişkiyi incelemek ve yazılım bileşenlerinin takibinde kullanılan SBOM yaklaşımını açıklamaktır.
 
-## 2. IEC 62443 Zone / Conduit Segmentasyonu (önerilen)
+Çalışma kapsamında aşağıdaki konular ele alınmaktadır:
+
+- Endüstriyel kontrol sistemlerinde olası siber güvenlik riskleri.
+- Ağ erişimi ve kullanıcı yetkilendirmesi.
+- Yazılım güncellemelerinin güvenli yönetimi.
+- Makine emniyeti fonksiyonlarının siber olaylardan etkilenmesinin önlenmesi.
+- Yazılım bileşenlerinin envanterinin oluşturulması.
+- IEC 62443 standart ailesi ve Cyber Resilience Act (CRA) hakkında genel inceleme.
+
+Makinenin gerçek kontrol sistemi, ağ bağlantıları, yazılım bileşenleri ve donanım mimarisi bilinmediğinden bu belge genel bir akademik değerlendirme niteliğindedir.
+
+## 2. Endüstriyel Sistemlerde Siber Güvenlik
+
+Endüstriyel makinelerde kullanılan kontrol sistemleri, yazılım ve ağ bileşenleri üzerinden çeşitli güvenlik risklerine maruz kalabilir.
+
+Bu riskler yalnızca veri kaybına değil, üretim süreçlerinin kesintiye uğramasına ve bazı durumlarda makine emniyetinin olumsuz etkilenmesine de neden olabilir.
+
+### 2.1 Olası Riskler
+
+| Risk ID | Risk | Olası sonuç |
+|---|---|---|
+| SG-01 | Kontrol ekranının veya yazılımının çalışmayı durdurması | Üretim kesintisi veya kontrol kaybı |
+| SG-02 | Yetkisiz kullanıcı erişimi | Kontrol ayarlarının izinsiz değiştirilmesi |
+| SG-03 | Ağ üzerinden gerçekleştirilen saldırılar | Kontrol sisteminin veya üretim sürecinin etkilenmesi |
+| SG-04 | Güvenilir olmayan yazılım güncellemeleri veya harici ortamlar | Zararlı yazılım bulaşması ve sistem bütünlüğünün bozulması |
+| SG-05 | Yetkisiz parametre değişiklikleri | Güvenli çalışma koşullarının bozulması |
+
+Bu riskler olası senaryolardır. Makinede bu risklere neden olabilecek belirli bir donanım veya bağlantının bulunduğu doğrulanmış değildir.
+
+### 2.2 Önerilen Güvenlik Önlemleri
+
+| Güvenlik alanı | Önerilen önlem | Amaç |
+|---|---|---|
+| Ağ güvenliği | Ağ segmentasyonu ve güvenlik duvarı | Sistemler arasındaki erişimi sınırlandırmak |
+| Kullanıcı yönetimi | Rol tabanlı erişim kontrolü (RBAC) | Kullanıcıların yalnızca yetkili oldukları işlemleri yapmasını sağlamak |
+| Kimlik doğrulama | Güçlü parola ve uygun olduğunda çok faktörlü kimlik doğrulama | Yetkisiz erişim riskini azaltmak |
+| Uzaktan erişim | Güvenli ve kontrollü uzaktan erişim yöntemleri | Dış bağlantılardan kaynaklanan riskleri azaltmak |
+| USB ve harici ortamlar | Harici ortamların kontrol edilmesi | Zararlı yazılım bulaşma ihtimalini azaltmak |
+| Yazılım güncellemeleri | Güvenilir kaynaktan alınan ve bütünlüğü doğrulanan güncellemeler | Yazılım bütünlüğünü korumak |
+| Olay kayıtları | Güvenlik olaylarının kayıt altına alınması | Şüpheli işlemlerin incelenmesini kolaylaştırmak |
+| Yedekleme | Düzenli ve güvenli yedekleme | Arıza veya saldırı sonrasında kurtarmayı kolaylaştırmak |
+
+Bu önlemler öneri niteliğindedir; makinede uygulandıkları anlamına gelmez.
+
+## 3. IEC 62443 Yaklaşımı: Zone ve Conduit
+
+IEC 62443 standart ailesi, endüstriyel otomasyon ve kontrol sistemlerinin siber güvenliğinin değerlendirilmesinde kullanılan temel referanslardan biridir.
+
+Bu yaklaşımda sistemler güvenlik ihtiyaçlarına göre bölgelere (Zone), bölgeler arasındaki iletişim yolları ise bağlantılara (Conduit) ayrılabilir.
+
+Örnek bir kavramsal mimari aşağıdaki gibi düşünülebilir:
 
 ```text
-[Kurumsal / İnternet]  ── (Güvenlik duvarı / VPN, yalnızca izleme)
-        │  C1: Conduit (IEC 62443-3-3 SR 5.x)
-┌───────▼─────────────── Zone Z1: Makine Üstü Ağ (DMZ) ────────────────┐
-│  Switch / Router, uzaktan izleme geçidi (salt-okunur)                │
-└───────┬───────────────────────────────────────────────────────────────┘
-        │  C2: Conduit (kısıtlı portlar, kimlik doğrulamalı)
-┌───────▼──────────────── Zone Z2: Makine Kontrol ──────────────────────┐
-│  15,6" Endüstriyel PC (HMI + kontrol yazılımı), servo sürücüler,      │
-│  I/O, varsayım: PLC                                                   │
-└───────┬───────────────────────────────────────────────────────────────┘
-        │  C3: Donanım hatları (ağ DEĞİL)
-┌───────▼──────────────── Zone Z3: Güvenlik Fonksiyonu ─────────────────┐
-│  Emniyet rölesi / güvenlik PLC, E-stop, siperlik kilit, STO girişleri │
-│  → Ağ erişimi YOK                                                     │
-└───────────────────────────────────────────────────────────────────────┘
+       Kurumsal Ağ / İnternet
+                 |
+        Güvenlik Duvarı
+                 |
+       +-------------------+
+       |   Zone 1          |
+       | Ağ Geçidi ve      |
+       | İzleme Sistemleri |
+       +-------------------+
+                 |
+          Kontrollü İletişim
+                 |
+       +-------------------+
+       |   Zone 2          |
+       | Makine Kontrol    |
+       | Sistemleri        |
+       +-------------------+
+                 |
+       Güvenli Donanım ve
+       Kontrol Bağlantıları
+                 |
+       +-------------------+
+       |   Zone 3          |
+       | Güvenlik          |
+       | Fonksiyonları     |
+       +-------------------+
 ```
 
-| Zone | Hedef SL (SL-T, öneri) | Gerekçe |
-|------|------------------------|---------|
-| Z1 | SL 2 | Dış bağlantı yüzeyi |
-| Z2 | SL 2 | Operasyonel veri bütünlüğü |
-| Z3 | SL 3 (donanımsal izolasyon) | Emniyet fonksiyonu bütünlüğü |
+**Önemli:** Bu şema gerçek makinenin ağ mimarisini göstermemektedir. Yalnızca Zone ve Conduit yaklaşımını açıklamak için hazırlanmış kavramsal bir örnektir. Gerçek mimari, makineye ait elektrik ve ağ şemaları incelenerek oluşturulmalıdır.
 
-**Temel kurallar:** varsayılan şifre yok; gereksiz portlar kapalı; rol bazlı yetki (operatör/bakım/üretici); USB denetimi; güvenlik parametresi değişiminde ayrı yetki ve günlük kaydı; zaman damgalı olay günlüğü; IEC TS 63074'e göre güvenlik fonksiyonunun siber saldırı ile devre dışı bırakılamaması.
+### 3.1 Güvenlik Fonksiyonlarının Bağımsızlığı
 
-## 3. SBOM (Yazılım Malzeme Listesi) Envanteri: ŞABLON
+Acil durdurma ve koruyucu kilitleme gibi makine emniyeti fonksiyonları, sıradan bir kontrol bilgisayarına veya güvenilirliği doğrulanmamış ağ bağlantısına bağımlı bırakılmamalıdır.
 
-> Aşağıdaki satırlar **örnek kategorilerdir**. Gerçek sürüm, tedarikçi ve lisans bilgileri **DOLDURULACAK**. Uydurma sürüm numarası verilmemiştir.
+Güvenlikle ilgili kontrol sistemlerinin tasarımı, gerekli performans ve güvenilirlik koşulları dikkate alınarak ilgili makine emniyeti standartlarına göre değerlendirilmelidir.
 
-**Biçim önerisi:** CycloneDX veya SPDX. Asgari alanlar: tedarikçi, bileşen adı, sürüm, benzersiz kimlik (PURL/CPE), bağımlılık ilişkisi, SBOM yazarı, zaman damgası (NTIA asgari unsurları ile uyumlu).
+Siber güvenlik önlemleri, fonksiyonel güvenlik gerekliliklerinin yerine geçmez.
 
-| # | Katman | Bileşen (kategori) | Sürüm | Tedarikçi | Lisans | Ağ ile temas | Bilinen açık takibi |
-|---|--------|--------------------|-------|-----------|--------|--------------|---------------------|
-| 1 | İşletim sistemi | Endüstriyel PC işletim sistemi | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Evet | CVE/KEV takibi |
-| 2 | Uygulama | HMI/kontrol uygulaması (üretici) | DOLDURULACAK | Üretici | Ticari | Evet | Üretici PSIRT |
-| 3 | Çalışma zamanı | .NET / Qt / Python vb. | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Dolaylı | Evet |
-| 4 | Kütüphane | TLS/kripto kütüphanesi | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Evet | Evet |
-| 5 | Haberleşme | Fieldbus yığını (ör. EtherCAT/CANopen, **varsayım**) | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Evet (yerel) | Evet |
-| 6 | Firmware | Servo sürücü yazılımı | DOLDURULACAK | Sürücü üreticisi | Ticari | Fieldbus | Üretici bülteni |
-| 7 | Firmware | Güvenlik rölesi / PLC | DOLDURULACAK | DOLDURULACAK | Ticari | Hayır (hedef) | Üretici bülteni |
-| 8 | Firmware | Switch/Router | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Evet | Evet |
-| 9 | Uzak erişim | Uzaktan izleme/servis aracı (varsa) | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Evet | Evet |
-| 10 | Sürücü/Aygıt | Ekran, dokunmatik, ağ kartı sürücüleri | DOLDURULACAK | DOLDURULACAK | DOLDURULACAK | Hayır | Evet |
+## 4. SBOM (Software Bill of Materials)
 
-**Minimum CycloneDX iskeleti (örnek, boş alanlı):**
+SBOM, bir yazılım ürününde kullanılan bileşenlerin ve bunlar arasındaki bağımlılıkların kayıt altına alınmasını sağlayan yazılım malzeme listesidir.
 
-```json
-{
-  "bomFormat": "CycloneDX",
-  "specVersion": "1.5",
-  "metadata": { "component": { "type": "device", "name": "ULTRA 300x300 (akademik simülasyon)" } },
-  "components": [
-    { "type": "application", "name": "HMI-kontrol-uygulamasi", "version": "DOLDURULACAK", "supplier": { "name": "DOLDURULACAK" } }
-  ]
-}
-```
+SBOM sayesinde:
 
-**SBOM süreci:** her yazılım sürümünde güncelleme → zafiyet taraması → etki analizi → yama/uyarı → müşteriye bildirim → SBOM sürüm kaydı.
+- Kullanılan yazılım bileşenleri takip edilebilir.
+- Bileşenlerin sürüm bilgileri incelenebilir.
+- Bilinen güvenlik açıklarıyla ilişkili bileşenler belirlenebilir.
+- Lisans bilgilerinin takibi kolaylaştırılabilir.
+- Yazılım güncellemelerinin etkileri değerlendirilebilir.
 
-## 4. Regulation (EU) 2024/2847, Cyber Resilience Act (CRA)
+### 4.1 SBOM İçeriğinde Bulunabilecek Bilgiler
 
-| Konu | Not (akademik özet; kaynaktan teyit edin) |
-|------|-------------------------------------------|
-| Kapsam | "Dijital öğeli ürünler", yani yazılım ve donanım ürünleri, uzak veri işleme dahil |
-| Yürürlük | Aralık 2024'te yürürlüğe girdi |
-| Zorunlu bildirim | Aktif istismar edilen zafiyet ve ciddi olay bildirimleri: **11 Eylül 2026** itibarıyla |
-| Ana yükümlülükler | **11 Aralık 2027** itibarıyla (güvenli tasarım, zafiyet yönetimi, SBOM, teknik dokümantasyon, CE işaretlemesi) |
-| Makine ile ilişki | Makine Yönetmeliği 2023/1230 kapsamında güvenlik ve siber bozulma gereklilikleri ile örtüşen ürünlerde CRA'nın kapsamı ve ilişkisi **hukuki olarak teyit edilmelidir**. Bu not hukuki görüş değildir |
-| SBOM | Üretici, ürünün **makine tarafından okunabilir SBOM**'unu tutmakla yükümlü (teknik dokümantasyonun parçası) |
-| Destek süresi | Güvenlik güncellemeleri için tanımlı destek dönemi beyanı (genelde en az 5 yıl, ürün beklenen kullanım süresine göre) |
-| Zafiyet yönetimi | Koordineli zafiyet açıklama politikası ve irtibat noktası |
+| Alan | Açıklama |
+|---|---|
+| Bileşen adı | Yazılım veya kütüphanenin adı |
+| Sürüm | Kullanılan bileşenin sürümü |
+| Tedarikçi | Bileşeni sağlayan kuruluş |
+| Lisans | Yazılımın lisans bilgisi |
+| Benzersiz kimlik | PURL veya CPE gibi tanımlayıcılar |
+| Bağımlılıklar | Bileşenler arasındaki ilişkiler |
+| Üretim bilgisi | SBOM'un oluşturulma tarihi ve hazırlayan bilgisi |
+| Güvenlik bilgisi | İlgili bileşenlere ait bilinen zafiyet kayıtları |
 
-**Projedeki yansıması:** SBOM şablonu (§3), zone/conduit (§2) ve HP-03/04/05 riskleri CRA'nın "güvenli varsayılan yapılandırma, erişim kontrolü, güncelleme mekanizması" beklentilerine eşlenir. Tam CRA uyumu **iddia edilmez**.
+SBOM oluşturmak için CycloneDX veya SPDX gibi yaygın biçimler kullanılabilir.
 
-## 5. Regulation (EU) 2019/881, Cybersecurity Act (CSA)
+### 4.2 Akademik SBOM Şablonu
 
-| Konu | Not |
-|------|-----|
-| Amaç | ENISA'yı güçlendirir; AB genelinde **siber güvenlik sertifikasyon çerçevesi** kurar |
-| Sertifika şemaları | AB düzeyinde şemalar (ör. EUCC) güvence seviyeleri: temel, önemli, yüksek |
-| Gönüllülük | Şemalar çoğunlukla gönüllü olup bazı mevzuatlar sertifikayı referans gösterebilir |
-| CRA bağlantısı | CRA, belirli ürünler için AB siber güvenlik sertifikasyon şemalarının kullanımı yoluyla uygunluk karinesi öngörebilir |
-| Bu projede | Herhangi bir CSA sertifikası **yoktur**, yalnızca bağlam notudur |
+Aşağıdaki tablo gerçek bir makine envanteri değildir. SBOM hazırlanırken doldurulabilecek örnek bir şablondur.
 
-## 6. Makine Emniyeti ↔ Siber Güvenlik Eşlemesi
+| No | Bileşen kategorisi | Bileşen adı | Sürüm | Tedarikçi | Lisans |
+|---|---|---|---|---|---|
+| 1 | İşletim sistemi | Doğrulanacak | Belirlenecek | Belirlenecek | Belirlenecek |
+| 2 | Kontrol yazılımı | Doğrulanacak | Belirlenecek | Belirlenecek | Belirlenecek |
+| 3 | Yazılım kütüphanesi | Doğrulanacak | Belirlenecek | Belirlenecek | Belirlenecek |
+| 4 | Haberleşme bileşeni | Doğrulanacak | Belirlenecek | Belirlenecek | Belirlenecek |
+| 5 | Firmware | Doğrulanacak | Belirlenecek | Belirlenecek | Belirlenecek |
+| 6 | Sürücü ve yardımcı yazılımlar | Doğrulanacak | Belirlenecek | Belirlenecek | Belirlenecek |
 
-| Risk ID | Konu | Siber karşı önlem | Referans |
-|---------|------|-------------------|----------|
-| HP-02 | PC çökmesi | Güvenli durum, watchdog, güvenlik PLC bağımsız | IEC TS 63074 |
-| HP-03 | Yetkisiz ağ erişimi | Zone/conduit, güvenlik duvarı, port kapatma | IEC 62443-3-3 |
-| HP-04 | USB / güncelleme | İmzalı güncelleme, USB denetimi, SBOM | IEC 62443-4-1/4-2, CRA |
-| HP-05 | Parametre değişimi | RBAC, değişiklik günlüğü | IEC 62443-3-3 SR 1/2 |
+**Not:** Makinenin yazılım envanterine erişim bulunmadığından tabloda gerçek bileşen, sürüm veya tedarikçi bilgisi verilmemiştir.
 
-## 7. Açık Maddeler (gerçek uygulamada yapılacak)
+### 4.3 SBOM Yönetim Süreci
 
-1. Gerçek SBOM üretimi (araçla otomatik).
-2. Zafiyet taraması ve açık port analizi (izinli ortamda).
-3. IEC 62443-4-1 geliştirme süreç denetimi.
-4. CRA/2023/1230 kapsam ve uygunluk hukuki teyidi.
+Bir SBOM yönetim süreci genel olarak aşağıdaki adımlardan oluşabilir:
 
-*Bu çalışmada yukarıdakilerin **hiçbiri fiilen yapılmamıştır**.*
+1. Yazılım bileşenlerinin belirlenmesi.
+2. Bileşenlerin sürüm ve tedarikçi bilgilerinin kaydedilmesi.
+3. SBOM dosyasının oluşturulması.
+4. Bilinen güvenlik açıklarının takip edilmesi.
+5. Güncelleme ve güvenlik yamalarının değerlendirilmesi.
+6. SBOM kayıtlarının yeni sürümlerle güncellenmesi.
+
+Bu adımlar, yazılım bileşenlerinin yaşam döngüsü boyunca takip edilmesine yardımcı olur.
+
+## 5. Cyber Resilience Act (CRA) - Regulation (EU) 2024/2847
+
+Cyber Resilience Act (CRA), dijital öğeler içeren ürünler için Avrupa Birliği tarafından oluşturulan yatay siber güvenlik düzenlemesidir.
+
+Düzenlemenin amacı, ürünlerin tasarımından kullanım sürecine kadar siber güvenlik gerekliliklerinin dikkate alınmasını sağlamaktır.
+
+### 5.1 Temel Bilgiler
+
+| Konu | Açıklama |
+|---|---|
+| Mevzuat | Regulation (EU) 2024/2847 |
+| Yürürlüğe giriş | 10 Aralık 2024 |
+| Genel uygulama tarihi | 11 Aralık 2027 |
+| Güvenlik olayı bildirimleri | İlgili 14. madde kapsamındaki yükümlülükler 11 Eylül 2026 tarihinde uygulanmaya başlamıştır |
+| Kapsam | AB pazarında sunulan ve dijital öğeler içeren ürünler |
+| Temel yaklaşım | Güvenli tasarım, zafiyet yönetimi ve ürün yaşam döngüsü boyunca siber güvenlik |
+
+Kaynak: [EUR-Lex - Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj).
+
+### 5.2 SBOM ve CRA İlişkisi
+
+CRA'nın üreticilere yönelik yükümlülükleri kapsamında ürünlerde kullanılan bileşenlerin ve bilinen zafiyetlerin belirlenmesi önemlidir.
+
+Yönetmeliğin 13. maddesi, kapsam dahilindeki ürünler için bileşenlerin ve zafiyetlerin belgelenmesini; uygun durumlarda makine tarafından okunabilir bir SBOM hazırlanmasını öngörür.
+
+Ancak bu yükümlülüklerin hangi ürün ve ekonomik işletmeci için geçerli olduğu, ürünün kapsamı ve ilgili mevzuat hükümleri dikkate alınarak belirlenmelidir.
+
+### 5.3 Bu Akademik Çalışmayla İlişkisi
+
+Bu projede CRA aşağıdaki konularla ilişkilendirilmiştir:
+
+- Yazılım bileşenlerinin envanterinin tutulması.
+- Bilinen güvenlik açıklarının takip edilmesi.
+- Güvenli yazılım güncelleme süreçleri.
+- Yetkisiz erişimin önlenmesi.
+- Ürün yaşam döngüsü boyunca güvenlik yaklaşımı.
+
+Bu bölüm mevzuat hakkında genel bilgilendirme amacı taşır. Herhangi bir ürün için CRA uygunluğu veya hukuki yükümlülük değerlendirmesi yapıldığı anlamına gelmez.
+
+## 6. Cybersecurity Act - Regulation (EU) 2019/881
+
+Cybersecurity Act, Avrupa Birliği Siber Güvenlik Ajansı (ENISA) ve AB genelindeki siber güvenlik sertifikasyon çerçevesine ilişkin düzenlemedir.
+
+| Konu | Açıklama |
+|---|---|
+| Mevzuat | Regulation (EU) 2019/881 |
+| Kurum | ENISA |
+| Amaç | AB genelinde siber güvenlik sertifikasyon çerçevesinin oluşturulması |
+| Sertifikasyon | Bilgi ve iletişim teknolojisi ürünleri, hizmetleri ve süreçleri için sertifikasyon çerçevesi |
+| Bu çalışmadaki yeri | Genel mevzuat ve sertifikasyon bağlamı |
+
+Bu akademik çalışma kapsamında herhangi bir AB siber güvenlik sertifikası alınmamış veya sertifikasyon değerlendirmesi yapılmamıştır.
+
+## 7. Makine Emniyeti ve Siber Güvenlik İlişkisi
+
+Siber güvenlik olayları, endüstriyel makinelerin kontrol sistemlerini etkileyerek makine emniyeti açısından da risk oluşturabilir.
+
+| Risk ID | Konu | Değerlendirilebilecek önlem | İlgili referans |
+|---|---|---|---|
+| SG-01 | Kontrol yazılımının çalışmayı durdurması | Arıza durumunda güvenli davranışın tasarlanması | IEC 62443 ve ilgili makine emniyeti standartları |
+| SG-02 | Yetkisiz kullanıcı erişimi | Kimlik doğrulama ve rol tabanlı yetkilendirme | IEC 62443-3-3 |
+| SG-03 | Ağ üzerinden saldırılar | Ağ segmentasyonu ve kontrollü iletişim | IEC 62443-3-2 / IEC 62443-3-3 |
+| SG-04 | Yazılım güncellemesi ve harici ortamlar | Güvenilir güncelleme ve bileşen takibi | IEC 62443-4-1 / IEC 62443-4-2 |
+| SG-05 | Kontrol parametrelerinin değiştirilmesi | Yetki sınırlandırması ve işlem kayıtları | IEC 62443-3-3 |
+
+Buradaki önlemler öneri niteliğindedir. Makine üzerinde uygulandıkları veya test edildikleri iddia edilmemektedir.
+
+## 8. Açık Maddeler ve Gelecekte Yapılabilecek Çalışmalar
+
+Gerçek bir endüstriyel sistem üzerinde kapsamlı değerlendirme yapılması durumunda aşağıdaki çalışmalar gerçekleştirilebilir:
+
+1. Makinenin gerçek donanım ve yazılım envanterinin çıkarılması.
+2. Yazılım bileşenlerine ait SBOM dosyasının oluşturulması.
+3. İlgili bileşenler için güvenlik açığı taramasının yapılması.
+4. Ağ mimarisinin ve bağlantı noktalarının incelenmesi.
+5. Kullanıcı yetkilerinin ve kimlik doğrulama yöntemlerinin değerlendirilmesi.
+6. IEC 62443 yaklaşımına göre güvenlik risklerinin incelenmesi.
+7. CRA kapsamının ve ilgili yükümlülüklerin teknik ve hukuki açıdan değerlendirilmesi.
+
+**Bu akademik çalışma kapsamında yukarıdaki saha incelemeleri, taramalar ve doğrulama çalışmaları gerçekleştirilmemiştir.**
+
+## 9. Sonuç
+
+Bu çalışmada endüstriyel makinelerde siber güvenliğin önemi, IEC 62443 yaklaşımı, SBOM kavramı ve Avrupa Birliği'nin Cyber Resilience Act düzenlemesi incelenmiştir.
+
+Makine emniyeti ile siber güvenlik arasındaki ilişki ele alınarak olası riskler ve değerlendirilebilecek önlemler açıklanmıştır.
+
+Çalışma, gerçek bir makine üzerinde test veya doğrulama yapılmadan hazırlanmış akademik bir incelemedir. Bu nedenle resmî siber güvenlik değerlendirmesi, penetrasyon testi, uygunluk belgesi veya sertifikasyon niteliği taşımaz.
+
+---
+
+**Hazırlayan:** Beyza Nur Ozanalp
+
+**Belge niteliği:** Akademik siber güvenlik ve SBOM incelemesi

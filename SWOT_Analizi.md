@@ -1,23 +1,39 @@
-# Karmetal ULTRA 300x300 Otomatik Şerit Testere - SWOT Analizi
-**Hazırlayan:** Beyza Nur Ozanalp (Gündüz 4B)
-**Standartlar:** IEC 62443 & Safety 4.0
+
+# Otomatik Şerit Testere Makinesi - SWOT Analizi
+
+**Hazırlayan:** Beyza Nur Ozanalp  
+**Çalışma türü:** Akademik teknik inceleme
+
+> **Not:** Bu analiz, otomatik şerit testere makinelerine yönelik bağımsız bir akademik değerlendirmedir. Belirtilen teknik özellikler ve risk senaryoları, incelenen makinede doğrulanmış unsurlar olarak değerlendirilmemelidir.
 
 ## 1. Strengths (Güçlü Yönler)
-- **Donanımsal Bağımsız Emniyet Mimarisi:** Acil stoplar, kapı switch'leri ve şerit kopma sensörleri doğrudan donanımsal Safety PLC ve STO (Safe Torque Off) devresine bağlıdır.
-- **Yüksek Hassasiyetli Hidrolik ve Mekanik Yapı:** Otomatik malzeme sürme ve hidrolik mengene sıkıştırma sistemleri mekanik kararlılık sağlar.
-- **Yerli Üretim Avantajı:** Karmetal üretimi olması sayesinde hızlı yedek parça ve teknik servis desteği.
+
+- **Risk odaklı yaklaşım:** Makine kullanımından kaynaklanabilecek mekanik, elektriksel ve operasyonel tehlikelerin birlikte ele alınması.
+- **Standart temelli değerlendirme:** Makine emniyeti konularının ilgili standartlar çerçevesinde incelenmesi.
+- **Katmanlı emniyet yaklaşımı:** Tasarımdan koruyucu önlemlere ve kullanım bilgilerine kadar farklı risk azaltma yöntemlerinin değerlendirilmesi.
+- **Siber güvenliğin kapsama dahil edilmesi:** Endüstriyel kontrol sistemlerinin güvenliğinin makine emniyetiyle birlikte ele alınması.
 
 ## 2. Weaknesses (Zayıf Yönler)
-- **Açık IoT / Uzak Bakım Modülü:** Kestirimci bakım için internete veya kurumsal ağa doğrudan bağlı modem/router barındırması.
-- **Zayıf / Varsayılan Kimlik Doğrulama:** HMI ve PLC arayüzlerinde fabrika çıkışlı standart parolaların kullanılması riski.
-- **Korunmasız Bakım Portları:** Kontrol paneli üzerindeki USB portlarının fiziksel kilidinin bulunmaması.
+
+- **Teknik bilgi eksikliği:** Makinenin gerçek donanım, yazılım ve kontrol sistemi mimarisine ilişkin doğrulanmış teknik bilgilere erişilememesi.
+- **Saha doğrulamasının bulunmaması:** Risk değerlendirmesinin gerçek makine üzerinde test ve ölçümlerle doğrulanmamış olması.
+- **Kontrol sistemi ayrıntılarının bilinmemesi:** Emniyet kontrol elemanları, sensörler ve kontrol mimarisinin teknik dokümanlarla doğrulanamaması.
+- **Varsayımlara dayalı değerlendirme:** Bazı risk senaryolarının makineye özgü doğrulanmış veriler yerine genel teknik olasılıklara dayanması.
 
 ## 3. Opportunities (Fırsatlar)
-- **Sıfır Güven (Zero Trust) ve VPN Entegrasyonu:** Uzak bakım hattına IPsec/SSL VPN ve Jump Server mimarisinin entegre edilmesi.
-- **Rol Tabanlı Erişim (RBAC) ve Loglama:** Teknisyenlerin kişisel hesaplar ve MFA ile giriş yaparak tüm işlemlerin "Audit Log" olarak kaydedilmesi.
-- **Endüstri 4.0 Güvenlik Farkındalığı:** Güvenli bulut mimarileriyle şifrelenmiş veri aktarımı sağlanması.
+
+- **Güvenli uzaktan erişim:** Uygun bir uzaktan bakım altyapısı bulunması durumunda VPN ve güvenli erişim yöntemlerinin değerlendirilmesi.
+- **Erişim kontrolü ve kayıt tutma:** Kullanıcı yetkilendirmesi, çok faktörlü kimlik doğrulama ve işlem kayıtlarının uygulanabilirliğinin incelenmesi.
+- **Endüstriyel ağ güvenliği:** Ağ segmentasyonu, güvenlik duvarı ve erişim kısıtlamaları gibi önlemlerin değerlendirilmesi.
+- **Yazılım bileşenlerinin takibi:** SBOM yaklaşımıyla kullanılan yazılım bileşenlerinin ve bunlara ilişkin güvenlik risklerinin izlenmesi.
 
 ## 4. Threats (Tehditler)
-- **Uzak Erişimin Kötüye Kullanımı:** Uzak bakım modülü üzerinden sızılarak hidrolik mengene basınçlarının veya kesim parametrelerinin manipüle edilmesi.
-- **Fiziksel Yaralanma Riski (S=3):** Yazılımsal zafiyetler nedeniyle operatör malzeme yüklerken mengenenin ani kapanması veya şerit fırlaması (ciddi uzuv kaybı riski).
-- **Zararlı Yazılım Tehditleri:** Fabrika içi ağa sızan fidye yazılımlarının HMI ve PLC'yi kilitlemesi.
+
+- **Yetkisiz erişim:** Endüstriyel kontrol sistemlerine yetkisiz erişim sağlanması durumunda makinenin çalışma düzeninin olumsuz etkilenmesi.
+- **Siber saldırılar:** Zararlı yazılımlar veya ağ üzerinden gerçekleştirilen saldırılar nedeniyle kontrol sistemlerinin ve üretim süreçlerinin kesintiye uğraması.
+- **Fiziksel güvenlik riskleri:** Hareketli parçalar, kesici şerit ve sıkıştırma mekanizmalarından kaynaklanabilecek yaralanmalar.
+- **Veri ve üretim kaybı:** Sistem arızaları, yetkisiz değişiklikler veya siber olaylar sonucunda üretim verilerinin kaybolması ya da üretimin durması.
+
+---
+
+**Değerlendirme:** Bu SWOT analizi, otomatik şerit testere makinelerinde makine emniyeti ve siber güvenlik konularını birlikte ele alan akademik bir değerlendirmedir. Gerçek makineye ilişkin kesin sonuçlara ulaşılabilmesi için teknik dokümanların incelenmesi ve saha doğrulaması yapılması gerekir.
